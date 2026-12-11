@@ -4,18 +4,30 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
-import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Locale;
+import java.util.Map;
 
 public class ClientTitles implements ClientModInitializer {
     public static final String MOD_ID = "clienttitles";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     public static final int WHITE = 0xFFFFFF;
+
+    private static final Map<String, Integer> NAMED = Map.ofEntries(
+            Map.entry("black", 0x000000), Map.entry("dark_blue", 0x0000AA),
+            Map.entry("dark_green", 0x00AA00), Map.entry("dark_aqua", 0x00AAAA),
+            Map.entry("dark_red", 0xAA0000), Map.entry("dark_purple", 0xAA00AA),
+            Map.entry("gold", 0xFFAA00), Map.entry("gray", 0xAAAAAA),
+            Map.entry("dark_gray", 0x555555), Map.entry("blue", 0x5555FF),
+            Map.entry("green", 0x55FF55), Map.entry("aqua", 0x55FFFF),
+            Map.entry("red", 0xFF5555), Map.entry("light_purple", 0xFF55FF),
+            Map.entry("yellow", 0xFFFF55), Map.entry("white", 0xFFFFFF),
+            Map.entry("purple", 0xAA00AA), Map.entry("pink", 0xFF55FF),
+            Map.entry("orange", 0xFFAA00));
 
     @Override
     public void onInitializeClient() {
@@ -89,8 +101,8 @@ public class ClientTitles implements ClientModInitializer {
             } catch (NumberFormatException ignored) {}
             return null;
         }
-        ChatFormatting f = ChatFormatting.getByName(s.toLowerCase(Locale.ROOT));
-        if (f != null && f.isColor() && f.getColor() != null) return f.getColor();
+        Integer named = NAMED.get(s.toLowerCase(Locale.ROOT));
+        if (named != null) return named;
         return null;
     }
 }
