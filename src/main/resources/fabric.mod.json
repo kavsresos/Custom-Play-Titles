@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "Client Titles",
   "description": "Client-side only: /title <player> <title> [color] shows a custom title next to a player's name, only for you.",
-  "authors": ["You"],
+  "authors": ["Kavsresos"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
